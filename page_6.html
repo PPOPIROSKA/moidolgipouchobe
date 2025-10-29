@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа №6 | Мои долги по Вебу</title>
+    <style>
+        /* Базовые стили - сохраняем единый стиль сайта */
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-color: #ddd;
+            --accent-color: #4a76a8;
+            --nav-bg: #fff;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --error-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --accent-color: #5d8cc0;
+            --nav-bg: #2d2d2d;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            --error-color: #e74c3c;
+            --success-color: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Навигация - единый стиль для всего сайта */
+        .navbar {
+            background: var(--nav-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--nav-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .task-section {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .report-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Стили для формы регистрации */
+        .registration-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-panel {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-input.error {
+            border-color: var(--error-color);
+        }
+
+        .form-input.success {
+            border-color: var(--success-color);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Стили для капчи */
+        .captcha-container {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .captcha-image {
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 1rem;
+            background: linear-gradient(45deg, #4a76a8, #5d8cc0, #6fa1d8);
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: white;
+            letter-spacing: 3px;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Эффекты для капчи */
+        .captcha-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .captcha-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .refresh-captcha {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .refresh-captcha:hover {
+            background: #3a6690;
+        }
+
+        /* Кнопка отправки */
+        .submit-btn {
+            width: 100%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #3a6690;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: var(--border-color);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Панель результатов */
+        .result-panel {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-panel.show {
+            display: block;
+        }
+
+        .result-success {
+            color: var(--success-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .result-error {
+            color: var(--error-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Анимации для полей формы */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .form-panel {
+                padding: 1.5rem;
+            }
+            
+            .captcha-controls {
+                flex-direction: column;
+            }
+            
+            .captcha-image {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Утилиты */
+        .code-comment {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Мои долги по Вебу</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Практ. 1</a>
+            <a href="page_2.html" class="nav-link">Практ. 2</a>
+            <a href="page_3.html" class="nav-link">Практ. 3</a>
+            <a href="page_4.html" class="nav-link">Практ. 4</a>
+            <a href="page_5.html" class="nav-link">Практ. 5</a>
+            <a href="page_6.html" class="nav-link active">Практ. 6</a>
+            <a href="page_7.html" class="nav-link">Практ. 7</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+    </nav>
+
+    <div class="work-card">
+        <!-- 5.1 Наименование работы -->
+        <div class="report-section">
+            <h1>5.1 Наименование работы</h1>
+            <p>Практическая работа №6: «Разработка программы регистрации пользователя с проверкой методом captcha»</p>
+        </div>
+
+        <!-- 5.2 Цель работы -->
+        <div class="report-section">
+            <h1>5.2 Цель работы</h1>
+            <p>Разработать программу регистрации пользователя с проверкой методом captcha. Создать форму регистрации с валидацией данных и системой защиты от автоматической регистрации.</p>
+        </div>
+
+        <!-- 5.3 Задание -->
+        <div class="report-section">
+            <h1>5.3 Задание</h1>
+            
+            <div class="task-section">
+                <h3>Выполненное задание: Форма регистрации с CAPTCHA</h3>
+                
+                <!-- Форма регистрации -->
+                <div class="registration-container">
+                    <div class="form-panel" id="registrationForm">
+                        <h3 style="text-align: center; margin-bottom: 2rem;">Регистрация пользователя</h3>
+                        
+                        <!-- Поле имени -->
+                        <div class="form-group">
+                            <label class="form-label" for="username">Имя пользователя *</label>
+                            <input type="text" class="form-input" id="username" placeholder="Введите ваше имя">
+                            <div class="error-message" id="usernameError">Имя должно содержать не менее 4 символов</div>
+                        </div>
+
+                        <!-- Поле логина -->
+                        <div class="form-group">
+                            <label class="form-label" for="login">Логин *</label>
+                            <input type="text" class="form-input" id="login" placeholder="Введите логин">
+                            <div class="error-message" id="loginError">Логин должен содержать не менее 4 символов</div>
+                        </div>
+
+                        <!-- Поле пароля -->
+                        <div class="form-group">
+                            <label class="form-label" for="password">Пароль *</label>
+                            <input type="password" class="form-input" id="password" placeholder="Введите пароль">
+                            <div class="error-message" id="passwordError">Пароль должен содержать не менее 4 символов</div>
+                        </div>
+
+                        <!-- Подтверждение пароля -->
+                        <div class="form-group">
+                            <label class="form-label" for="confirmPassword">Подтверждение пароля *</label>
+                            <input type="password" class="form-input" id="confirmPassword" placeholder="Повторите пароль">
+                            <div class="error-message" id="confirmPasswordError">Пароли не совпадают</div>
+                        </div>
+
+                        <!-- Капча -->
+                        <div class="captcha-container">
+                            <h4>Введите текст с картинки</h4>
+                            <div class="captcha-image" id="captchaImage">
+                                <!-- CAPTCHA будет генерироваться здесь -->
+                            </div>
+                            <div class="captcha-controls">
+                                <input type="text" class="form-input" id="captchaInput" placeholder="Введите капчу" style="flex: 1;">
+                                <button type="button" class="refresh-captcha" onclick="generateCaptcha()">
+                                    🔄 Обновить
+                                </button>
+                            </div>
+                            <div class="error-message" id="captchaError">Неверная капча</div>
+                        </div>
+
+                        <!-- Кнопка регистрации -->
+                        <button type="submit" class="submit-btn" onclick="validateForm()">
+                            Зарегистрироваться
+                        </button>
+                    </div>
+
+                    <!-- Панель результатов -->
+                    <div class="result-panel" id="resultPanel">
+                        <div class="result-success" id="successMessage">
+                            ✅ Регистрация прошла успешно!
+                        </div>
+                        <div class="result-error" id="errorMessage">
+                            ❌ Ошибка регистрации
+                        </div>
+                        <p id="resultDetails">Данные пользователя:</p>
+                        <button type="button" class="submit-btn" onclick="resetForm()" style="margin-top: 1rem;">
+                            Зарегистрировать нового пользователя
+                        </button>
+                    </div>
+                </div>
+
+                <div class="code-comment">
+                    <strong>Комментарий:</strong> Форма регистрации включает валидацию всех полей (минимум 4 символа), 
+                    проверку совпадения паролей и систему CAPTCHA для защиты от автоматической регистрации. 
+                    Все проверки выполняются на стороне клиента с помощью JavaScript.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.4 Выводы по работе -->
+        <div class="report-section">
+            <h1>5.4 Выводы по работе</h1>
+            <p>В ходе практической работы была успешно разработана программа регистрации пользователя с системой CAPTCHA. Реализована полная валидация данных на стороне клиента: проверка длины полей (не менее 4 символов), проверка совпадения паролей, генерация и проверка CAPTCHA. Система обеспечивает защиту от автоматической регистрации и предоставляет пользователю понятные сообщения об ошибках. Интерфейс адаптирован для различных устройств и соответствует современным стандартам веб-разработки.</p>
+        </div>
+
+        <!-- 5.5 Ответы на контрольные вопросы -->
+        <div class="report-section">
+            <h1>5.5 Ответы на контрольные вопросы</h1>
+            
+            <div class="task-section">
+                <h3>Для чего нужна CAPTCHA в формах регистрации?</h3>
+                <p>CAPTCHA (Completely Automated Public Turing test to tell Computers and Humans Apart) защищает формы от автоматической регистрации ботами, спам-атак и других злоупотреблений. Она отличает человека от компьютерной программы, требуя выполнения задачи, которая сложна для алгоритмов.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Какие методы валидации данных используются в форме?</h3>
+                <p>Используются: проверка минимальной длины полей, проверка совпадения паролей, валидация формата введенных данных, проверка CAPTCHA. Все проверки выполняются как на стороне клиента (для UX), так и должны дублироваться на стороне сервера (для безопасности).</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Как обеспечить безопасность паролей при регистрации?</h3>
+                <p>Не хранить пароли в открытом виде, использовать хеширование с солью, требовать сложные пароли (буквы, цифры, спецсимволы), реализовать защиту от перебора, использовать HTTPS для передачи данных.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Сайт создан в рамках изучения веб-программирования</p>
+    </footer>
+
+    <script>
+        // Глобальные переменные
+        let currentCaptcha = '';
+
+        // Генерация CAPTCHA
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+            let captcha = '';
+            
+            // Генерируем 6 случайных символов
+            for (let i = 0; i < 6; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            currentCaptcha = captcha;
+            document.getElementById('captchaImage').textContent = captcha;
+            
+            // Очищаем поле ввода капчи
+            document.getElementById('captchaInput').value = '';
+            hideError('captchaError');
+        }
+
+        // Валидация отдельного поля
+        function validateField(fieldId, errorId, minLength = 4) {
+            const field = document.getElementById(fieldId);
+            const value = field.value.trim();
+            const isValid = value.length >= minLength;
+            
+            if (!isValid) {
+                showError(fieldId, errorId);
+                return false;
+            } else {
+                hideError(fieldId, errorId);
+                return true;
+            }
+        }
+
+        // Проверка совпадения паролей
+        function validatePasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const isValid = password === confirmPassword && password.length >= 4;
+            
+            if (!isValid && confirmPassword.length > 0) {
+                showError('confirmPassword', 'confirmPasswordError');
+                return false;
+            } else {
+                hideError('confirmPassword', 'confirmPasswordError');
+                return true;
+            }
+        }
+
+        // Проверка CAPTCHA
+        function validateCaptcha() {
+            const userInput = document.getElementById('captchaInput').value.trim();
+            const isValid = userInput.toLowerCase() === currentCaptcha.toLowerCase();
+            
+            if (!isValid) {
+                showError('captchaInput', 'captchaError');
+                return false;
+            } else {
+                hideError('captchaInput', 'captchaError');
+                return true;
+            }
+        }
+
+        // Показать ошибку
+        function showError(fieldId, errorId) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(errorId);
+            
+            field.classList.add('error');
+            field.classList.remove('success');
+            error.classList.add('show');
+            field.classList.add('shake');
+            
+            // Убираем анимацию тряски после завершения
+            setTimeout(() => {
+                field.classList.remove('shake');
+            }, 500);
+        }
+
+        // Скрыть ошибку
+        function hideError(fieldId, errorId) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(errorId);
+            
+            field.classList.remove('error');
+            field.classList.add('success');
+            error.classList.remove('show');
+        }
+
+        // Основная валидация формы
+        function validateForm() {
+            let isValid = true;
+            
+            // Проверяем все поля
+            isValid = validateField('username', 'usernameError') && isValid;
+            isValid = validateField('login', 'loginError') && isValid;
+            isValid = validateField('password', 'passwordError') && isValid;
+            isValid = validatePasswordMatch() && isValid;
+            isValid = validateCaptcha() && isValid;
+            
+            if (isValid) {
+                showSuccess();
+            } else {
+                // Показываем общую ошибку, если капча не пройдена
+                if (!validateCaptcha()) {
+                    showError('captchaInput', 'captchaError');
+                }
+            }
+            
+            return false; // Предотвращаем отправку формы
+        }
+
+        // Показать успешную регистрацию
+        function showSuccess() {
+            const form = document.getElementById('registrationForm');
+            const resultPanel = document.getElementById('resultPanel');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const resultDetails = document.getElementById('resultDetails');
+            
+            // Собираем данные пользователя
+            const userData = {
+                username: document.getElementById('username').value,
+                login: document.getElementById('login').value,
+                password: '••••••••' // Не показываем реальный пароль
+            };
+            
+            // Показываем панель успеха
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            resultDetails.textContent = `Данные пользователя: ${userData.username} (логин: ${userData.login})`;
+            
+            form.style.display = 'none';
+            resultPanel.classList.add('show');
+        }
+
+        // Сброс формы
+        function resetForm() {
+            const form = document.getElementById('registrationForm');
+            const resultPanel = document.getElementById('resultPanel');
+            
+            // Сбрасываем все поля
+            document.getElementById('username').value = '';
+            document.getElementById('login').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('captchaInput').value = '';
+            
+            // Сбрасываем стили ошибок
+            const allErrors = document.querySelectorAll('.error-message');
+            allErrors.forEach(error => error.classList.remove('show'));
+            
+            const allInputs = document.querySelectorAll('.form-input');
+            allInputs.forEach(input => {
+                input.classList.remove('error', 'success');
+            });
+            
+            // Генерируем новую капчу
+            generateCaptcha();
+            
+            // Показываем форму обратно
+            form.style.display = 'block';
+            resultPanel.classList.remove('show');
+        }
+
+        // Обработчики событий для реальной валидации
+        document.getElementById('username').addEventListener('blur', function() {
+            validateField('username', 'usernameError');
+        });
+
+        document.getElementById('login').addEventListener('blur', function() {
+            validateField('login', 'loginError');
+        });
+
+        document.getElementById('password').addEventListener('blur', function() {
+            validateField('password', 'passwordError');
+            validatePasswordMatch();
+        });
+
+        document.getElementById('confirmPassword').addEventListener('blur', function() {
+            validatePasswordMatch();
+        });
+
+        document.getElementById('captchaInput').addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                hideError('captchaInput', 'captchaError');
+            }
+        });
+
+        // Переключение темы
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            generateCaptcha(); // Генерируем первую капчу
+        });
+    </script>
+</body>
+</html>

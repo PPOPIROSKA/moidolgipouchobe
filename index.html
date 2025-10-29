@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа №1 | Мои долги по Вебу</title>
+  <style>
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-color: #ddd;
+            --accent-color: #4a76a8;
+            --nav-bg: #fff;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --accent-color: #5d8cc0;
+            --nav-bg: #2d2d2d;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Новая минималистичная навигация */
+        .navbar {
+            background: var(--nav-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--nav-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .task-section {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .report-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Стили для группового сайта */
+        .group-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #4a76a8, #5d8cc0);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .group-info h2, .group-info h3 {
+            color: white;
+            margin: 0.5rem 0;
+        }
+
+        .teachers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .teacher-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .students-list {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .students-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .students-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .students-list li:last-child {
+            border-bottom: none;
+        }
+
+        .student-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .student-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            float: left;
+            border: 3px solid var(--accent-color);
+        }
+
+        .student-info {
+            overflow: hidden;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .student-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            justify-content: center;
+        }
+
+        .student-link {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .student-link:hover {
+            background: #3a6690;
+            transform: translateY(-1px);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .student-photo {
+                float: none;
+                display: block;
+                margin: 0 auto 1rem;
+            }
+            
+            .teachers-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+ 
+</head>
+<body>
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">Мои долги по Вебу</a>
+    <div class="nav-links">
+        <a href="index.html" class="nav-link active">Практ. 1</a>
+        <a href="page_2.html" class="nav-link">Практ. 2</a>
+        <a href="page_3.html" class="nav-link">Практ. 3</a>
+        <a href="page_4.html" class="nav-link">Практ. 4</a>
+        <a href="page_5.html" class="nav-link">Практ. 5</a>
+        <a href="page_6.html" class="nav-link">Практ. 6</a>
+        <a href="page_7.html" class="nav-link">Практ. 7</a>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+</nav>
+    <div class="work-card">
+        <!-- 5.1 Наименование работы -->
+        <div class="report-section">
+            <h1>1 Наименование работы</h1>
+            <p>Практическая работа №1: «Составление технического задания на разработку web-сайта»</p>
+        </div>
+
+        <!-- 5.2 Цель работы -->
+        <div class="report-section">
+            <h1>2 Цель работы</h1>
+            <p>Научиться правильно составлять техническое задание на разработку web-сайта</p>
+        </div>
+
+        <!-- 5.3 Задание -->
+        <div class="report-section">
+            <h1>3 Задание</h1>
+            
+            <!-- Теоретические сведения -->
+            <div class="task-section">
+                <h3>1 Краткие теоретические сведения</h3>
+                <p><strong>Техническое задание</strong> – первый и самый важный шаг на пути создания сайта. Это документ на основе которого Исполнитель разрабатывает сайт, а Заказчик оценивает качество готового продукта.</p>
+                <p>Техническое задание является неотъемлемой частью договора на разработку сайта и не может быть подправлено в течение всего периода создания web-сайта.</p>
+                
+                <h4>Техническое задание разделяется на три части:</h4>
+                <ul>
+                    <li>Назначение и цели создания сайта.</li>
+                    <li>Содержание сайта.</li>
+                    <li>Структура сайта.</li>
+                </ul>
+            </div>
+
+            <!-- Образец ТЗ -->
+            <div class="task-section">
+                <h3>Образец технического задания на разработку web-сайта</h3>
+                <div class="technical-spec">
+                    <h3>Техническое задание на разработку Веб-сайта</h3>
+                    
+                    <p><strong>1. Имя сайта (название домена):</strong> www._______.ru<br>
+                    <em>Если домен www._____.ru будет занят, возможна замена имени.</em></p>
+
+                    <p><strong>2. Название сайта:</strong> Сайт ООО «______________».<br>
+                    <em>Далее - Фирма.</em></p>
+
+                    <p><strong>3. Назначение сайта (цель создания сайта):</strong><br>
+                    Представление Фирмы в Интернет: информация о Фирме, история Фирмы, партнёры Фирмы, Заказчики Фирмы, цены на оказываемые услуги, справочная техническая и юридическая информация, советы клиентам, сопроводительные графические рисунки, юридический адрес, почтовый адрес, схема проезда, контактная информация, банковские реквизиты, сведения об имеющихся вакансиях. Сайт должен способствовать привлечению клиентов и нахождению деловых партнеров.</p>
+
+                    <p><strong>4. Язык сайта:</strong> Русский</p>
+
+                    <p><strong>5. Предполагаемая возрастная аудитория сайта:</strong> [указать]</p>
+
+                    <p><strong>6. Количество страниц сайта:</strong><br>
+                    Сайт должен содержать следующие html страницы:<br>
+                    1) Главная (домашняя) страница;<br>
+                    2) Прайс-лист;<br>
+                    3) Фото (каталог);<br>
+                    4) Справочная информация;<br>
+                    5) О Фирме;<br>
+                    6) Сервисы.<br>
+                    <em>Количество html страниц сайта определяется Веб-дизайнером самостоятельно, исходя из объёма предоставленных материалов Заказчика.</em></p>
+
+                    <p><strong>7. Кнопки управления (навигация сайта):</strong><br>
+                    Определяются Веб-дизайнером самостоятельно. С каждой страницы сайта должен быть обеспечен переход (установлена гиперссылка) на главную страницу сайта. Сайт должен содержать страницу "Содержание" (карта сайта).</p>
+
+                    <p><strong>8. Общий фон сайта:</strong><br>
+                    Общий фон сайта светлый (белый). Допускается использование светлого фонового рисунка.</p>
+
+                    <p><strong>9. Размер и вид шрифта сайта:</strong><br>
+                    Размер шрифта сайта должен быть в пределах 10-12 для оформления текста. Размер шрифта для оформления заголовков, названия страниц и т.д. не оговаривается. Вид (название) шрифта не оговаривается.</p>
+
+                    <p><strong>10. Дополнительные условия:</strong><br>
+                    Каждая страница сайта должна содержать логотип и название Фирмы. Внизу на каждой странице сайта должна быть указана контактная информация. Сайт должен содержать не менее двух счетчиков подсчета посетителей.</p>
+                </div>
+            </div>
+
+            <!-- Выполненное задание -->
+            <div class="task-section">
+                <h3>1 Составьте техническое задание по вариантам: "Сайт выставочного комплекса"</h3>
+                <div class="completed-work">
+                    <h3>ТЕХНИЧЕСКОЕ ЗАДАНИЕ НА РАЗРАБОТКУ ВЕБ-САЙТА ВЫСТАВОЧНОГО КОМПЛЕКСА "ЭКСПО-ХОЛЛ"</h3>
+                    
+                    <p><strong>1. Имя сайта (название домена):</strong> www.expo-hall.ru<br>
+                    <em>Если домен www.expo-hall.ru будет занят, возможна замена имени на www.expo-complex.ru или www.vystavochnyi.ru</em></p>
+
+                    <p><strong>2. Название сайта:</strong> Официальный сайт выставочного комплекса "Экспо-Холл"</p>
+
+                    <p><strong>3. Назначение сайта (цель создания сайта):</strong><br>
+                    Представление выставочного комплекса в Интернет: информация о площадке, доступные залы и павильоны, технические характеристики помещений, условия аренды, календарь мероприятий, фото и видео галерея, контактная информация для организаторов мероприятий. Сайт должен способствовать привлечению новых клиентов (организаторов выставок, конференций, корпоративных мероприятий) и предоставлять актуальную информацию для посетителей мероприятий.</p>
+
+                    <p><strong>4. Язык сайта:</strong> Русский (с возможностью дальнейшего добавления английской версии)</p>
+
+                    <p><strong>5. Предполагаемая возрастная аудитория сайта:</strong> 18-65 лет (деловая аудитория - организаторы мероприятий, бизнесмены, а также широкая аудитория - посетители выставок)</p>
+
+                    <p><strong>6. Количество страниц сайта:</strong><br>
+                    Сайт должен содержать следующие html страницы:<br>
+                    1) Главная (домашняя) страница;<br>
+                    2) О комплексе (описание, история);<br>
+                    3) Залы и павильоны (каталог помещений с техническими характеристиками);<br>
+                    4) Услуги и цены (прайс-лист, дополнительные услуги);<br>
+                    5) Календарь мероприятий (расписание выставок и событий);<br>
+                    6) Галерея (фото и видео площадки);<br>
+                    7) Контакты (схема проезда, реквизиты, форма обратной связи).<br>
+                    <em>Количество html страниц сайта определяется Веб-дизайнером самостоятельно, исходя из объёма предоставленных материалов Заказчика.</em></p>
+
+                    <p><strong>7. Кнопки управления (навигация сайта):</strong><br>
+                    Определяются Веб-дизайнером самостоятельно. С каждой страницы сайта должен быть обеспечен переход (установлена гиперссылка) на главную страницу сайта. Сайт должен содержать четкое меню навигации по основным разделам.</p>
+
+                    <p><strong>8. Общий фон сайта:</strong><br>
+                    Общий фон сайта светлый (белый). Допускается использование профессионального фонового рисунка, связанного с тематикой выставочной деятельности.</p>
+
+                    <p><strong>9. Размер и вид шрифта сайта:</strong><br>
+                    Размер шрифта сайта должен быть в пределах 10-12 для оформления текста. Размер шрифта для оформления заголовков, названия страниц и т.д. не оговаривается. Вид (название) шрифта не оговаривается.</p>
+
+                    <p><strong>10. Дополнительные условия:</strong><br>
+                    Каждая страница сайта должна содержать логотип и название выставочного комплекса "Экспо-Холл". Внизу на каждой странице сайта должна быть указана контактная информация. Сайт должен содержать не менее двух счетчиков подсчета посетителей. Сайт должен быть адаптирован для просмотра на мобильных устройствах.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.4 Выводы по работе -->
+        <div class="report-section">
+            <h1>4 Выводы по работе</h1>
+            <p>В ходе практической работы было изучено назначение, структура и важность технического задания при разработке веб-сайта. Освоена методика составления ТЗ на примере выставочного комплекса. Составленное техническое задание включает все необходимые разделы: цели создания сайта, целевую аудиторию, структуру сайта, требования к дизайну и навигации, что позволяет разработчику четко понимать задачи, а заказчику - контролировать процесс разработки.</p>
+        </div>
+
+        <!-- 5.5 Ответы на контрольные вопросы -->
+        <div class="report-section">
+            <h1>5 Ответы на контрольные вопросы</h1>
+            
+            <div class="task-section">
+                <h3>1 Что такое техническое задание?</h3>
+                <p><strong>Техническое задание</strong> - это официальный документ, который определяет цели, задачи, требования и условия разработки веб-сайта. Он служит основой для работы разработчика и критерием для оценки результата заказчиком. Техническое задание является неотъемлемой частью договора на разработку сайта и не может быть изменено в течение всего периода создания веб-сайта.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>2 Как выглядит в общем виде техническое задание на разработку web-сайта?</h3>
+                <p>В общем виде техническое задание на разработку web-сайта включает следующие основные разделы:</p>
+                <ul>
+                    <li>Имя сайта (название домена)</li>
+                    <li>Название сайта</li>
+                    <li>Назначение и цели создания сайта</li>
+                    <li>Язык сайта</li>
+                    <li>Целевая аудитория</li>
+                    <li>Структура сайта (количество и перечень страниц)</li>
+                    <li>Требования к навигации</li>
+                    <li>Требования к дизайну (фон, шрифты, цвета)</li>
+                    <li>Дополнительные условия и технические требования</li>
+                </ul>
+                <p>Техническое задание разделяется на три основные части: назначение и цели создания сайта, содержание сайта и структура сайта.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Сайт создан в рамках изучения веб-программирования</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

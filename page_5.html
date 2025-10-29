@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа №5 | Мои долги по Вебу</title>
+    <style>
+        /* Базовые стили - сохраняем единый стиль сайта */
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-color: #ddd;
+            --accent-color: #4a76a8;
+            --nav-bg: #fff;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --accent-color: #5d8cc0;
+            --nav-bg: #2d2d2d;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Навигация - единый стиль для всего сайта */
+        .navbar {
+            background: var(--nav-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--nav-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .task-section {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .report-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Стили для демонстрации CSS-эффектов */
+        .effects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .effect-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .effect-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 1. Кнопка с пульсацией и трансформацией */
+        .pulse-transform-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Пульсация при наведении */
+        .pulse-transform-btn:hover {
+            animation: pulse 1.5s infinite;
+            transform: scale(1.05);
+        }
+
+        /* Трансформация при клике */
+        .pulse-transform-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 118, 168, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(74, 118, 168, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 118, 168, 0);
+            }
+        }
+
+        /* 2. Меню с плавным раскрытием */
+        .smooth-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-toggle {
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: #3a6690;
+        }
+
+        .menu-items {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 200px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .smooth-menu:hover .menu-items {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .menu-item:hover {
+            background: var(--bg-color);
+        }
+
+        /* 3. Выпадающая панель с градиентом */
+        .dropdown-panel {
+            position: relative;
+            display: inline-block;
+        }
+
+        .panel-toggle {
+            background: linear-gradient(45deg, var(--accent-color), #6fa1d8);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .panel-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 250px;
+            background: linear-gradient(135deg, var(--card-bg), var(--bg-color));
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.9);
+            transition: all 0.4s ease;
+        }
+
+        .dropdown-panel:hover .panel-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 4. Карточка с 3D-эффектом при наведении */
+        .card-3d {
+            width: 200px;
+            height: 150px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+            box-shadow: 
+                0 10px 20px rgba(0,0,0,0.2),
+                0 0 0 2px rgba(74, 118, 168, 0.1);
+        }
+
+        /* 5. Анимированный прогресс-бар */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-color), #6fa1d8);
+            border-radius: 4px;
+            transition: width 2s ease-in-out;
+        }
+
+        .progress-container:hover .progress-bar {
+            width: 100%;
+        }
+
+        /* 6. Анимированная иконка */
+        .animated-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .animated-icon:hover {
+            transform: rotate(360deg) scale(1.2);
+            background: linear-gradient(45deg, var(--accent-color), #e74c3c);
+        }
+
+        /* 7. Текст с градиентной анимацией - ИСПРАВЛЕННЫЙ ВАРИАНТ */
+        .gradient-text {
+            font-size: 2rem;
+            font-weight: bold;
+            /* Fallback для старых браузеров */
+            color: #4a76a8;
+            /* Градиент с контрастными цветами */
+            background: linear-gradient(
+                45deg, 
+                #FF6B6B,  /* Красный */
+                #4ECDC4,  /* Бирюзовый */
+                #45B7D1,  /* Голубой */
+                #96CEB4,  /* Зеленый */
+                #FFEAA7   /* Желтый */
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -moz-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite;
+            padding: 0.5rem;
+            display: inline-block;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Альтернативный вариант градиента для лучшей видимости */
+        .gradient-text-alt {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a76a8; /* Fallback */
+            background: linear-gradient(
+                90deg,
+                #FF6B6B,
+                #FFE66D,
+                #4ECDC4,
+                #6A89CC
+            );
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientMove 3s ease infinite;
+            padding: 0.5rem;
+            display: inline-block;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .effects-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-3d {
+                width: 150px;
+                height: 120px;
+            }
+            
+            .gradient-text,
+            .gradient-text-alt {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Утилиты */
+        .code-comment {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Мои долги по Вебу</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Практ. 1</a>
+            <a href="page_2.html" class="nav-link">Практ. 2</a>
+            <a href="page_3.html" class="nav-link">Практ. 3</a>
+            <a href="page_4.html" class="nav-link">Практ. 4</a>
+            <a href="page_5.html" class="nav-link active">Практ. 5</a>
+            <a href="page_6.html" class="nav-link">Практ. 6</a>
+            <a href="page_7.html" class="nav-link">Практ. 7</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+    </nav>
+
+    <div class="work-card">
+        <!-- 5.1 Наименование работы -->
+        <div class="report-section">
+            <h1>5.1 Наименование работы</h1>
+            <p>Практическая работа №5: «Создание текстовых динамических эффектов с использованием CSS-анимаций»</p>
+        </div>
+
+        <!-- 5.2 Цель работы -->
+        <div class="report-section">
+            <h1>5.2 Цель работы</h1>
+            <p>Разработка интерактивного компонента веб-интерфейса, который демонстрирует применение динамических CSS-анимаций, реагирующих на действия пользователя.</p>
+        </div>
+
+        <!-- 5.3 Задание -->
+        <div class="report-section">
+            <h1>5.3 Задание</h1>
+            
+            <div class="task-section">
+                <h3>Выполненное задание: CSS-анимации и динамические эффекты</h3>
+                
+                <!-- Демонстрация CSS-эффектов -->
+                <div class="effects-container">
+                    <!-- 1. Кнопка с пульсацией и трансформацией -->
+                    <div class="effect-card">
+                        <h4>1. Анимированная кнопка</h4>
+                        <button class="pulse-transform-btn">
+                            Наведите и кликните
+                        </button>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Кнопка использует :hover для пульсации и :active для сжатия при клике. 
+                            CSS-анимация pulse создает эффект расходящихся волн.
+                        </div>
+                    </div>
+
+                    <!-- 2. Меню с плавным раскрытием -->
+                    <div class="effect-card">
+                        <h4>2. Плавное меню</h4>
+                        <div class="smooth-menu">
+                            <button class="menu-toggle">Меню ▼</button>
+                            <div class="menu-items">
+                                <a href="#" class="menu-item">Пункт 1</a>
+                                <a href="#" class="menu-item">Пункт 2</a>
+                                <a href="#" class="menu-item">Пункт 3</a>
+                                <a href="#" class="menu-item">Пункт 4</a>
+                            </div>
+                        </div>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Меню плавно появляется при наведении благодаря transition. 
+                            Использованы opacity, visibility и transform для плавного появления.
+                        </div>
+                    </div>
+
+                    <!-- 3. Выпадающая панель с градиентом -->
+                    <div class="effect-card">
+                        <h4>3. Выпадающая панель</h4>
+                        <div class="dropdown-panel">
+                            <button class="panel-toggle">Панель ▼</button>
+                            <div class="panel-content">
+                                <p>Эта панель плавно появляется с градиентным фоном и масштабированием.</p>
+                            </div>
+                        </div>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Панель использует градиентный фон и transform: scale() 
+                            для создания эффекта "выскальзывания". Transition управляет плавностью анимации.
+                        </div>
+                    </div>
+
+                    <!-- 4. Карточка с 3D-эффектом -->
+                    <div class="effect-card">
+                        <h4>4. 3D-карточка</h4>
+                        <div class="card-3d">
+                            3D Эффект
+                        </div>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Transform: rotateY() и rotateX() создают 3D-эффект при наведении. 
+                            Perspective задает глубину сцены. Box-shadow добавляет объем.
+                        </div>
+                    </div>
+
+                    <!-- 5. Анимированный прогресс-бар -->
+                    <div class="effect-card">
+                        <h4>5. Прогресс-бар</h4>
+                        <p>Наведите для заполнения:</p>
+                        <div class="progress-container">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Progress-bar анимируется через transition ширины. 
+                            Linear-gradient создает градиентную заливку. Ease-in-out обеспечивает плавное движение.
+                        </div>
+                    </div>
+
+                    <!-- 6. Анимированная иконка -->
+                    <div class="effect-card">
+                        <h4>6. Вращающаяся иконка</h4>
+                        <div class="animated-icon">⭐</div>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Иконка вращается на 360 градусов и масштабируется при наведении. 
+                            Transition: all обеспечивает плавность всех изменений.
+                        </div>
+                    </div>
+
+               
+
+                    <!-- 8. Альтернативный градиентный текст -->
+                    <div class="effect-card">
+                        <h4>8. Альтернативный градиент</h4>
+                        <div class="gradient-text-alt">Яркий градиент</div>
+                        <div class="code-comment">
+                            <strong>Комментарий:</strong> Альтернативный вариант с более яркими цветами для максимальной видимости. 
+                            Упрощенная анимация для лучшей производительности.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.4 Выводы по работе -->
+        <div class="report-section">
+            <h1>5.4 Выводы по работе</h1>
+            <p>В ходе практической работы были успешно разработаны различные интерактивные элементы с использованием исключительно CSS-анимаций. Все эффекты активируются действиями пользователя (наведение, клик) и выполняются средствами CSS. Освоены ключевые технологии: CSS transitions, transforms, keyframe-анимации, градиенты, псевдоклассы (:hover, :active). Созданные элементы соответствуют требованиям современного веб-дизайна, обеспечивают плавную анимацию и адаптированы для различных устройств.</p>
+        </div>
+
+        <!-- 5.5 Ответы на контрольные вопросы -->
+        <div class="report-section">
+            <h1>5.5 Ответы на контрольные вопросы</h1>
+            
+            <div class="task-section">
+                <h3>Какие псевдоклассы CSS используются для взаимодействия с пользователем?</h3>
+                <p>Основные псевдоклассы: <strong>:hover</strong> (при наведении), <strong>:active</strong> (при активации/клике), <strong>:focus</strong> (при фокусе), <strong>:checked</strong> (для отмеченных элементов), <strong>:disabled</strong> (для отключенных элементов).</p>
+            </div>
+
+            <div class="task-section">
+                <h3>В чем разница между transition и animation?</h3>
+                <p><strong>Transition</strong> - простые анимации между двумя состояниями, управляются псевдоклассами. <strong>Animation</strong> - сложные многоэтапные анимации через @keyframes, могут выполняться автоматически.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Как создать плавную анимацию преобразований?</h3>
+                <p>Использовать свойство <strong>transition</strong> с указанием свойств, duration и timing-function. Для сложных анимаций - <strong>@keyframes</strong> с процентными точками анимации.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Сайт создан в рамках изучения веб-программирования</p>
+    </footer>
+
+    <script>
+        // Минимальный JavaScript только для переключения темы
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Инициализация темы при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        });
+    </script>
+</body>
+</html>

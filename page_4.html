@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа №4 | Мои долги по Вебу</title>
+    <style>
+        /* Базовые стили - сохраняем единый стиль сайта */
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-color: #ddd;
+            --accent-color: #4a76a8;
+            --nav-bg: #fff;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --font-size: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --accent-color: #5d8cc0;
+            --nav-bg: #2d2d2d;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Динамическое изменение размера шрифта */
+        [data-font-size="small"] { --font-size: 14px; }
+        [data-font-size="medium"] { --font-size: 16px; }
+        [data-font-size="large"] { --font-size: 18px; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: all 0.3s ease;
+            font-size: var(--font-size);
+        }
+
+        /* Навигация - единый стиль для всего сайта */
+        .navbar {
+            background: var(--nav-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--nav-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .task-section {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .report-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Стили для ToDo приложения */
+        .todo-app {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Форма добавления задачи */
+        .add-task-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .task-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .add-button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .add-button:hover {
+            background: #3a6690;
+        }
+
+        /* Панель управления */
+        .controls-panel {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .filter-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Настройки интерфейса */
+        .settings-panel {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .setting-label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .setting-select {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        /* Список задач */
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            animation: slideIn 0.3s ease;
+        }
+
+        .task-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .task-item.completed {
+            opacity: 0.7;
+            background: var(--bg-color);
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .task-text {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .task-date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Анимации */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+        }
+
+        .task-item.removing {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .add-task-form {
+                flex-direction: column;
+            }
+            
+            .controls-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .task-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .task-date {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Мои долги по Вебу</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Практ. 1</a>
+            <a href="page_2.html" class="nav-link">Практ. 2</a>
+            <a href="page_3.html" class="nav-link">Практ. 3</a>
+            <a href="page_4.html" class="nav-link active">Практ. 4</a>
+            <a href="page_5.html" class="nav-link">Практ. 5</a>
+            <a href="page_6.html" class="nav-link">Практ. 6</a>
+            <a href="page_7.html" class="nav-link">Практ. 7</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+    </nav>
+
+    <div class="work-card">
+        <!-- 5.1 Наименование работы -->
+        <div class="report-section">
+            <h1>5.1 Наименование работы</h1>
+            <p>Практическая работа №4: «Создание веб-приложения - список дел (ToDo)»</p>
+        </div>
+
+        <!-- 5.2 Цель работы -->
+        <div class="report-section">
+            <h1>5.2 Цель работы</h1>
+            <p>Создать веб-приложение (список дел), позволяющее пользователям эффективно управлять своими задачами с индивидуальными настройками интерфейса.</p>
+        </div>
+
+        <!-- 5.3 Задание -->
+        <div class="report-section">
+            <h1>5.3 Задание</h1>
+            
+            <div class="task-section">
+                <h3>Выполненное задание: ToDo приложение</h3>
+                
+                <!-- ToDo приложение -->
+                <div class="todo-app">
+                    <!-- Форма добавления задачи -->
+                    <div class="add-task-form">
+                        <input type="text" class="task-input" placeholder="Введите новую задачу..." id="taskInput">
+                        <button class="add-button" onclick="addTask()">Добавить</button>
+                    </div>
+
+                    <!-- Панель управления -->
+                    <div class="controls-panel">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="setFilter('all')">Все</button>
+                            <button class="filter-btn" onclick="setFilter('active')">Активные</button>
+                            <button class="filter-btn" onclick="setFilter('completed')">Выполненные</button>
+                        </div>
+                    </div>
+
+                    <!-- Настройки интерфейса -->
+                    <div class="settings-panel">
+                        <h4>Настройки интерфейса</h4>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label class="setting-label">Размер шрифта:</label>
+                                <select class="setting-select" id="fontSizeSelect" onchange="changeFontSize(this.value)">
+                                    <option value="small">Маленький</option>
+                                    <option value="medium" selected>Средний</option>
+                                    <option value="large">Большой</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label class="setting-label">Порядок задач:</label>
+                                <select class="setting-select" id="taskOrderSelect" onchange="changeTaskOrder(this.value)">
+                                    <option value="new-top">Новые сверху</option>
+                                    <option value="new-bottom">Новые снизу</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Список задач -->
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Задачи будут добавляться здесь динамически -->
+                    </div>
+
+                    <!-- Статистика -->
+                    <div class="stats" id="stats">
+                        Всего задач: <span id="totalTasks">0</span> | 
+                        Активных: <span id="activeTasks">0</span> | 
+                        Выполнено: <span id="completedTasks">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.4 Выводы по работе -->
+        <div class="report-section">
+            <h1>5.4 Выводы по работе</h1>
+            <p>В ходе практической работы было успешно создано полнофункциональное веб-приложение - список дел (ToDo). Реализованы все основные функции: добавление, удаление и отметка задач как выполненных, фильтрация по статусу, настройка интерфейса (тема, размер шрифта, порядок отображения). Приложение использует localStorage для сохранения данных между сессиями, имеет адаптивный дизайн и плавные анимации. Освоены техники работы с DOM, обработки событий и управления состоянием приложения на JavaScript.</p>
+        </div>
+
+        <!-- 5.5 Ответы на контрольные вопросы -->
+        <div class="report-section">
+            <h1>5.5 Ответы на контрольные вопросы</h1>
+            
+            <div class="task-section">
+                <h3>Какие методы localStorage используются для сохранения данных?</h3>
+                <p>Основные методы: <strong>setItem(key, value)</strong> - сохранение данных, <strong>getItem(key)</strong> - получение данных, <strong>removeItem(key)</strong> - удаление данных, <strong>clear()</strong> - очистка всех данных.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Как организовать обработку событий в JavaScript?</h3>
+                <p>Через методы: <strong>addEventListener()</strong> - добавление обработчика, <strong>removeEventListener()</strong> - удаление обработчика. События могут обрабатываться через атрибуты HTML (onclick) или через делегирование событий.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Какие преимущества дает использование CSS-переменных?</h3>
+                <p>CSS-переменные (Custom Properties) позволяют централизованно управлять стилями, легко менять тему сайта, создавать динамические стили и улучшают поддерживаемость кода.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Сайт создан в рамках изучения веб-программирования</p>
+    </footer>
+
+    <script>
+        // Глобальные переменные
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+        let currentFilter = 'all';
+        let taskOrder = 'new-top';
+
+        // Инициализация приложения
+        function initApp() {
+            loadSettings();
+            renderTasks();
+            updateStats();
+        }
+
+        // Загрузка настроек
+        function loadSettings() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedFontSize = localStorage.getItem('fontSize') || 'medium';
+            const savedTaskOrder = localStorage.getItem('taskOrder') || 'new-top';
+            
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-font-size', savedFontSize);
+            document.getElementById('fontSizeSelect').value = savedFontSize;
+            document.getElementById('taskOrderSelect').value = savedTaskOrder;
+            taskOrder = savedTaskOrder;
+        }
+
+        // Добавление задачи
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            
+            if (text === '') {
+                alert('Введите текст задачи!');
+                return;
+            }
+
+            const newTask = {
+                id: Date.now(),
+                text: text,
+                completed: false,
+                createdAt: new Date().toLocaleDateString('ru-RU')
+            };
+
+            tasks.push(newTask);
+            saveTasks();
+            renderTasks();
+            updateStats();
+            
+            input.value = '';
+            input.focus();
+        }
+
+        // Удаление задачи
+        function deleteTask(id) {
+            const taskElement = document.querySelector(`[data-task-id="${id}"]`);
+            taskElement.classList.add('removing');
+            
+            setTimeout(() => {
+                tasks = tasks.filter(task => task.id !== id);
+                saveTasks();
+                renderTasks();
+                updateStats();
+            }, 300);
+        }
+
+        // Переключение статуса задачи
+        function toggleTask(id) {
+            tasks = tasks.map(task => 
+                task.id === id ? { ...task, completed: !task.completed } : task
+            );
+            saveTasks();
+            renderTasks();
+            updateStats();
+        }
+
+        // Установка фильтра
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Обновление активных кнопок
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderTasks();
+        }
+
+        // Изменение размера шрифта
+        function changeFontSize(size) {
+            document.documentElement.setAttribute('data-font-size', size);
+            localStorage.setItem('fontSize', size);
+        }
+
+        // Изменение порядка задач
+        function changeTaskOrder(order) {
+            taskOrder = order;
+            localStorage.setItem('taskOrder', order);
+            renderTasks();
+        }
+
+        // Сохранение задач в localStorage
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Отрисовка задач
+        function renderTasks() {
+            const tasksList = document.getElementById('tasksList');
+            tasksList.innerHTML = '';
+
+            // Фильтрация задач
+            let filteredTasks = tasks;
+            if (currentFilter === 'active') {
+                filteredTasks = tasks.filter(task => !task.completed);
+            } else if (currentFilter === 'completed') {
+                filteredTasks = tasks.filter(task => task.completed);
+            }
+
+            // Сортировка задач
+            if (taskOrder === 'new-top') {
+                filteredTasks.sort((a, b) => b.id - a.id);
+            } else {
+                filteredTasks.sort((a, b) => a.id - b.id);
+            }
+
+            // Создание элементов задач
+            filteredTasks.forEach(task => {
+                const taskElement = document.createElement('div');
+                taskElement.className = `task-item ${task.completed ? 'completed' : ''}`;
+                taskElement.setAttribute('data-task-id', task.id);
+                taskElement.setAttribute('draggable', 'true');
+                
+                taskElement.innerHTML = `
+                    <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} 
+                           onchange="toggleTask(${task.id})">
+                    <span class="task-text">${task.text}</span>
+                    <span class="task-date">${task.createdAt}</span>
+                    <button class="delete-btn" onclick="deleteTask(${task.id})">Удалить</button>
+                `;
+
+                // Добавление обработчиков для drag and drop
+                taskElement.addEventListener('dragstart', handleDragStart);
+                taskElement.addEventListener('dragover', handleDragOver);
+                taskElement.addEventListener('drop', handleDrop);
+                taskElement.addEventListener('dragend', handleDragEnd);
+
+                tasksList.appendChild(taskElement);
+            });
+        }
+
+        // Обновление статистики
+        function updateStats() {
+            const totalTasks = tasks.length;
+            const completedTasks = tasks.filter(task => task.completed).length;
+            const activeTasks = totalTasks - completedTasks;
+
+            document.getElementById('totalTasks').textContent = totalTasks;
+            document.getElementById('activeTasks').textContent = activeTasks;
+            document.getElementById('completedTasks').textContent = completedTasks;
+        }
+
+        // Drag and Drop функционал
+        let draggedTask = null;
+
+        function handleDragStart(e) {
+            draggedTask = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            if (draggedTask !== this) {
+                const draggedId = parseInt(draggedTask.getAttribute('data-task-id'));
+                const targetId = parseInt(this.getAttribute('data-task-id'));
+                
+                // Перемещение задачи в массиве
+                const draggedIndex = tasks.findIndex(task => task.id === draggedId);
+                const targetIndex = tasks.findIndex(task => task.id === targetId);
+                
+                const [removed] = tasks.splice(draggedIndex, 1);
+                tasks.splice(targetIndex, 0, removed);
+                
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        function handleDragEnd() {
+            this.classList.remove('dragging');
+            draggedTask = null;
+        }
+
+        // Обработка нажатия Enter в поле ввода
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // Переключение темы
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+    </script>
+</body>
+</html>

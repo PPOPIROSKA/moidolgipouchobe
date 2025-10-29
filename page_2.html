@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая работа №2 | Мои долги по Вебу</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-color: #ddd;
+            --accent-color: #4a76a8;
+            --nav-bg: #fff;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --accent-color: #5d8cc0;
+            --nav-bg: #2d2d2d;
+            --nav-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Новая минималистичная навигация */
+        .navbar {
+            background: var(--nav-bg);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--nav-shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .task-section {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .report-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Стили для группового сайта */
+        .group-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #4a76a8, #5d8cc0);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .group-info h2, .group-info h3 {
+            color: white;
+            margin: 0.5rem 0;
+        }
+
+        .teachers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .teacher-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .students-list {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .students-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .students-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .students-list li:last-child {
+            border-bottom: none;
+        }
+
+        .student-card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .student-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            float: left;
+            border: 3px solid var(--accent-color);
+        }
+
+        .student-info {
+            overflow: hidden;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .student-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+            justify-content: center;
+        }
+
+        .student-link {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .student-link:hover {
+            background: #3a6690;
+            transform: translateY(-1px);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .student-photo {
+                float: none;
+                display: block;
+                margin: 0 auto 1rem;
+            }
+            
+            .teachers-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Новая минималистичная навигация -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Мои долги по Вебу</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Практ. 1</a>
+            <a href="page_2.html" class="nav-link">Практ. 2</a>
+            <a href="page_3.html" class="nav-link">Практ. 3</a>
+            <a href="page_4.html" class="nav-link">Практ. 4</a>
+            <a href="page_5.html" class="nav-link">Практ. 5</a>
+            <a href="page_6.html" class="nav-link">Практ. 6</a>
+            <a href="page_7.html" class="nav-link">Практ. 7</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Тема</button>
+    </nav>
+
+    <!-- Остальной контент без изменений -->
+    <div class="work-card">
+        <!-- 5.1 Наименование работы -->
+        <div class="report-section">
+            <h1>5.1 Наименование работы</h1>
+            <p>Практическая работа №2: «Создать структуру простой страницы HTML»</p>
+        </div>
+
+        <!-- 5.2 Цель работы -->
+        <div class="report-section">
+            <h1>5.2 Цель работы</h1>
+            <p>Освоить создание многостраничного веб-сайта с навигацией между страницами, научиться структурировать информацию о группе и студентах.</p>
+        </div>
+
+        <!-- 5.3 Задание -->
+        <div class="report-section">
+            <h1>5.3 Задание</h1>
+            
+            <div class="task-section">
+                <h3>Выполненное задание: Сайт группы ИС32п5</h3>
+                
+                <!-- Главная страница группы -->
+                <div class="group-info">
+                    <h2>Группа: ИС32п5</h2>
+                    <h3>Направление: "Информационные системы и программирование"</h3>
+                </div>
+
+                <!-- Преподаватели -->
+                <h3>Преподаватели группы:</h3>
+                <div class="teachers-list">
+                    <div class="teacher-card">
+                        <h4>Филиппенко А.В.</h4>
+                        <p>Преподаватель специальных дисциплин</p>
+                    </div>
+                    <div class="teacher-card">
+                        <h4>Дашин О.В.</h4>
+                        <p>Преподаватель программирования</p>
+                    </div>
+                    <div class="teacher-card">
+                        <h4>Кокшаров С.В.</h4>
+                        <p>Преподаватель информационных систем</p>
+                    </div>
+                    <div class="teacher-card">
+                        <h4>Трусицкая Я.П.</h4>
+                        <p>Преподаватель веб-технологий</p>
+                    </div>
+                </div>
+
+                <!-- Список студентов -->
+                <div class="students-list">
+                    <h3>Список студентов группы:</h3>
+                    <ul>
+                        <li><strong>Аширов Родион</strong></li>
+                        <li><strong>Диана Васильевна</strong></li>
+                        <li><strong>Шарандин Дмитрий</strong></li>
+                        <li><strong>Тимашев Данил</strong></li>
+                        <li><strong>Нежданова Таисия</strong></li>
+                    </ul>
+                </div>
+
+                <!-- Навигация на страницы студентов -->
+                <div class="student-links">
+                    <a href="#student1" class="student-link">Аширов Родион</a>
+                    <a href="#student2" class="student-link">Диана Васильевна</a>
+                    <a href="#student3" class="student-link">Шарандин Дмитрий</a>
+                    <a href="#student4" class="student-link">Тимашев Данил</a>
+                    <a href="#student5" class="student-link">Нежданова Таисия</a>
+                </div>
+
+                <!-- Студент 1 -->
+                <div class="student-card" id="student1">
+                    <img src="https://via.placeholder.com/150/4a76a8/ffffff?text=AR" alt="Аширов Родион" class="student-photo">
+                    <div class="student-info">
+                        <h3>Аширов Родион</h3>
+                        <p><strong>Достижения и интересы:</strong> Победитель олимпиады по алгоритмам, участник хакатона по мобильной разработке, увлекается игрой в шахматы и фотографией.</p>
+                        <p><strong>О студенте:</strong> Родион проявляет большой интерес к backend-разработке и системному программированию. Активно участвует в проектах, всегда готов помочь одногруппникам.</p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Студент 2 -->
+                <div class="student-card" id="student2">
+                    <img src="https://via.placeholder.com/150/4a76a8/ffffff?text=DV" alt="Диана Васильевна" class="student-photo">
+                    <div class="student-info">
+                        <h3>Диана Васильевна</h3>
+                        <p><strong>Достижения и интересы:</strong> Призер конкурса по веб-дизайну, организатор студенческих мероприятий, увлекается рисованием и волонтерской деятельностью.</p>
+                        <p><strong>О студенте:</strong> Диана обладает отличными навыками в frontend-разработке и дизайне. Творчески подходит к решению задач, активно участвует в жизни группы.</p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Студент 3 -->
+                <div class="student-card" id="student3">
+                    <img src="https://via.placeholder.com/150/4a76a8/ffffff?text=SD" alt="Шарандин Дмитрий" class="student-photo">
+                    <div class="student-info">
+                        <h3>Шарандин Дмитрий</h3>
+                        <p><strong>Достижения и интересы:</strong> Участник конференции по кибербезопасности, разработчик студенческого приложения, увлекается спортом и настольными играми.</p>
+                        <p><strong>О студенте:</strong> Дмитрий интересуется cybersecurity и сетевыми технологиями. Ответственно подходит к учебе, всегда стремится к профессиональному росту.</p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Студент 4 -->
+                <div class="student-card" id="student4">
+                    <img src="https://via.placeholder.com/150/4a76a8/ffffff?text=TD" alt="Тимашев Данил" class="student-photo">
+                    <div class="student-info">
+                        <h3>Тимашев Данил</h3>
+                        <p><strong>Достижения и интересы:</strong> Победитель конкурса по базам данных, участник IT-марафона, увлекается музыкой и видеомонтажом.</p>
+                        <p><strong>О студенте:</strong> Данил проявляет интерес к работе с базами данных и аналитике. Обладает аналитическим складом ума, хорошо разбирается в SQL и NoSQL.</p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Студент 5 -->
+                <div class="student-card" id="student5">
+                    <img src="https://via.placeholder.com/150/4a76a8/ffffff?text=NT" alt="Нежданова Таисия" class="student-photo">
+                    <div class="student-info">
+                        <h3>Нежданова Таисия</h3>
+                        <p><strong>Достижения и интересы:</strong> Призер олимпиады по программированию, участник научных проектов, увлекается чтением и изучением иностранных языков.</p>
+                        <p><strong>О студенте:</strong> Таисия демонстрирует отличные знания в области алгоритмов и структур данных. Активно участвует в научной деятельности группы.</p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Галерея групповых мероприятий -->
+                <h3>Галерея групповых мероприятий</h3>
+                <div class="gallery">
+                    <img src="https://via.placeholder.com/200/4a76a8/ffffff?text=Экскурсия" alt="Экскурсия в IT-компанию">
+                    <img src="https://via.placeholder.com/200/4a76a8/ffffff?text=Хакатон" alt="Участие в хакатоне">
+                    <img src="https://via.placeholder.com/200/4a76a8/ffffff?text=Спорт" alt="Спортивные мероприятия">
+                    <img src="https://via.placeholder.com/200/4a76a8/ffffff?text=Праздник" alt="Новогодний праздник">
+                </div>
+            </div>
+        </div>
+
+        <!-- 5.4 Выводы по работе -->
+        <div class="report-section">
+            <h1>5.4 Выводы по работе</h1>
+            <p>В ходе практической работы был создан многостраничный веб-сайт с информацией о группе ИС32п5 и студентах. Освоены навыки создания навигации между страницами, структурирования информации и оформления веб-страниц. Сайт включает главную страницу с общей информацией о группе, списком преподавателей, списком студентов и отдельные разделы для каждого студента с фотографиями, достижениями и личной информацией. Реализована удобная навигация между разделами сайта.</p>
+        </div>
+
+        <!-- 5.5 Ответы на контрольные вопросы -->
+        <div class="report-section">
+            <h1>5.5 Ответы на контрольные вопросы</h1>
+            
+            <div class="task-section">
+                <h3>Какие основные элементы должны присутствовать на странице студента?</h3>
+                <p>На странице студента должны присутствовать: фотография студента, полное имя и фамилия, информация о достижениях и интересах вне учебы, краткий рассказ о студенте.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Как организовать навигацию между страницами сайта?</h3>
+                <p>Навигация организуется с помощью гиперссылок. Главная страница содержит ссылки на все страницы студентов, что создает удобную и интуитивно понятную систему навигации.</p>
+            </div>
+
+            <div class="task-section">
+                <h3>Какая информация должна быть на главной странице группового сайта?</h3>
+                <p>На главной странице должна быть представлена общая информация о группе: название группы, специальность, список преподавателей, список студентов, а также фотографии групповых мероприятий и ссылки на страницы студентов.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Сайт создан в рамках изучения веб-программирования</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Функция для определения активной страницы
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            setActiveNavLink();
+        });
+    </script>
+</body>
+</html>
